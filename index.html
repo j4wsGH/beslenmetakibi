@@ -7,8 +7,8 @@
   <title>Su, Beslenme & Aktivite Takip Sistemi</title>
 
   <!-- Android / iOS Ana Ekrana Ekleme & PWA Meta Etiketleri -->
-  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#168de2" />
+  
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
@@ -934,6 +934,90 @@
     }
     :root[data-tab="water"] .ring-in { background: var(--card); }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  
+    /* ===== v17: Canlı renkli dashboard görünümü ===== */
+    :root { color-scheme: light; }
+    :root[data-tab="water"] {
+      --bg:#edf7ff; --card:#ffffff; --card-2:#e5f3ff; --border:#c9e5fb;
+      --text:#17324d; --muted:#66819b; --accent:#168de2; --accent-dark:#168de2; --c-water:#168de2;
+    }
+    :root[data-tab="nutrition"] {
+      --bg:#f1faec; --card:#ffffff; --card-2:#e9f7e1; --border:#d2ebc7;
+      --text:#213c25; --muted:#6d896e; --accent:#42a84d; --accent-dark:#42a84d; --c-nutri:#42a84d;
+    }
+    :root[data-tab="activity"] {
+      --bg:#f6f0ff; --card:#ffffff; --card-2:#efe7ff; --border:#dfd0fa;
+      --text:#30204d; --muted:#786895; --accent:#8855e8; --accent-dark:#8855e8; --c-act:#8855e8;
+    }
+    :root[data-tab="goals"] {
+      --bg:#fff5e8; --card:#ffffff; --card-2:#ffecd4; --border:#f6d8b2;
+      --text:#493018; --muted:#92704b; --accent:#ed8a20; --accent-dark:#ed8a20; --c-goal:#ed8a20;
+    }
+    html, body {
+      background: var(--bg) !important;
+      color: var(--text);
+    }
+    body {
+      background-image: radial-gradient(ellipse at 5% 0%, rgba(72,164,255,.12), transparent 34%),
+                        radial-gradient(ellipse at 95% 12%, rgba(190,118,255,.10), transparent 30%) !important;
+    }
+    .app { gap: 16px; }
+    .top-bar { padding: 4px 2px 8px; }
+    h1 { color: var(--accent) !important; font-size: 1.28rem; letter-spacing: -.35px; }
+    .card {
+      background: var(--card) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 21px !important;
+      box-shadow: 0 8px 24px rgba(38, 75, 115, .075);
+      padding: 18px;
+    }
+    .tab-nav {
+      background: rgba(255,255,255,.94) !important;
+      border: 1px solid rgba(195,216,238,.9) !important;
+      border-radius: 19px !important;
+      box-shadow: 0 8px 24px rgba(38,75,115,.12) !important;
+      backdrop-filter: blur(14px);
+    }
+    .tab-btn { border-radius: 13px !important; color: #71849a !important; }
+    .tab-btn.active-water { background: linear-gradient(135deg,#36b8f5,#167de0) !important; color:#fff !important; box-shadow:0 5px 13px rgba(22,125,224,.25); }
+    .tab-btn.active-nutri { background: linear-gradient(135deg,#7bd66d,#35a64d) !important; color:#fff !important; box-shadow:0 5px 13px rgba(53,166,77,.22); }
+    .tab-btn.active-act { background: linear-gradient(135deg,#b18aff,#7950df) !important; color:#fff !important; box-shadow:0 5px 13px rgba(121,80,223,.22); }
+    .tab-btn.active-goals { background: linear-gradient(135deg,#ffb44d,#e78318) !important; color:#fff !important; box-shadow:0 5px 13px rgba(231,131,24,.22); }
+    button {
+      border-radius: 13px !important;
+      box-shadow: 0 3px 8px rgba(35,75,115,.10);
+      transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+    }
+    button:hover { filter: brightness(1.04); box-shadow:0 5px 12px rgba(35,75,115,.14); }
+    button.secondary { background:#eaf2fb !important; color:#31516e !important; }
+    button.ok { background:linear-gradient(135deg,#65cf78,#299d50) !important; }
+    button.act-btn { background:linear-gradient(135deg,#ad8aff,#7749db) !important; }
+    button.danger { background:linear-gradient(135deg,#ff8585,#e34d61) !important; }
+    .preset-card, .stat-box, .macro-box, .cat-stat-card, .chart-wrap, .day-row, .reward-item, .log-item {
+      background:var(--card-2) !important;
+      border-color:var(--border) !important;
+      border-radius:15px !important;
+    }
+    .hero-num { letter-spacing:-1px; }
+    .bar-wrap { border:0 !important; background:var(--card-2) !important; height:12px; }
+    .bar-fill { border-radius:999px; }
+    input[type="number"], input[type="text"], select {
+      background:#fbfdff !important; border:1px solid var(--border) !important;
+      color:var(--text) !important; border-radius:12px !important; min-height:42px;
+    }
+    .badge { border-radius:999px; }
+    .suggestion-box { background:#eaf7ff; color:#285c83; border-color:#b9e3fb; }
+    .alert-warn { background:#fff6df; color:#8a5b08; }
+    .alert-ok { background:#e8f8ed; color:#267244; }
+    .chart-plot { border-color:var(--border); }
+    .bar-track { background:rgba(111,151,190,.16); }
+    @media (max-width:380px) {
+      body { padding-left:11px; padding-right:11px; }
+      .card { padding:15px; border-radius:18px !important; }
+      .tab-nav { gap:3px; padding:5px; }
+      .tab-btn { padding:9px 4px; }
+    }
+
   </style>
 </head>
 <body>

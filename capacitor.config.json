@@ -1,0 +1,8 @@
+{
+  "appId": "com.senin.takip",
+  "appName": "Su Beslenme Takip",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
