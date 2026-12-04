@@ -1,0 +1,16 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const store = new Map();
+const window = { localStorage: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k,v) => store.set(k,String(v)), removeItem: k => store.delete(k) } };
+vm.runInNewContext(fs.readFileSync(__dirname + "/../js/storage.js", "utf8"), { window });
+const S = window.AppStorage;
+const migrated = S.migrate({ schemaVersion: 2, days: { "2026-12-04": { ml: 500, logs: [] } } }, { goal: 2500 });
+assert.equal(migrated.schemaVersion, 3);
+assert.ok(migrated.goalSnapshots && migrated.nutritionDays && migrated.activityDays);
+S.write("test", "ok");
+assert.equal(S.read("test"), "ok");
+S.remove("test");
+assert.equal(S.read("test"), null);
+assert.throws(() => S.migrate({ schemaVersion: 99 }, {}), e => e && /daha yeni/.test(e.message));
+console.log("V27 depolama ve şema geçişi testleri başarılı.");
