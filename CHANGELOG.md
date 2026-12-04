@@ -1,3 +1,14 @@
+# V27.1 değişiklikleri (GitHub Pages düzeltmesi)
+
+- **Sorun:** Service worker JS ve CSS dosyalarını önbellekten, sabit önbellek adıyla sunuyordu. GitHub'a yeni sürüm yüklenince `index.html` güncelleniyor ama `app.js` ve `styles.css` eski hâliyle kalıyordu; yeni HTML ile eski JS karışınca uygulama bozuluyordu.
+- Service worker "önce ağ, çevrimdışıysa önbellek" yöntemine geçti ve dosyaları her seferinde sunucuyla doğruluyor.
+- Kurulumda tek bir dosya 404 olsa bile service worker artık kurulmaya devam ediyor.
+- CSS ve JS bağlantılarına sürüm parametresi (`?v=27.1`) eklendi; GitHub Pages'in 10 dakikalık önbelleği yüzünden eski dosya gelmesi engellendi.
+- Yeni service worker devreye girince sayfa bir kez otomatik yenileniyor.
+- Eksik dosya denetimi eklendi: klasörler yanlış yüklenirse ekranın üstünde hangi dosyaların eksik olduğu yazıyor.
+- `.nojekyll` dosyası eklendi.
+- Kurulum ve sorun giderme rehberi README'de güncellendi.
+
 # V27 değişiklikleri
 
 - V26'nın tek parça HTML yapısı `index.html`, `css/styles.css`, `js/app.js`, `js/calculations.js` ve `js/storage.js` olarak ayrıldı.

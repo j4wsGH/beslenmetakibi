@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-version="27">
+<html lang="tr" data-version="27.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="color-scheme" content="light dark" />
@@ -23,7 +23,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f172a'/%3E%3Cpath d='M90 30C90 30 42 88 42 118a48 48 0 0 0 96 0c0-30-48-88-48-88z' fill='%230ea5e9'/%3E%3C/svg%3E"
   />
 
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=27.1" />
 </head>
 <body>
   <div class="app">
@@ -580,8 +580,24 @@
     </div>
   </div>
 
-  <script src="js/storage.js"></script>
-  <script src="js/calculations.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/storage.js?v=27.1"></script>
+  <script src="js/calculations.js?v=27.1"></script>
+  <script src="js/app.js?v=27.1"></script>
+  <script>
+    /* Eksik dosya denetimi: GitHub'a klasörler düzgün yüklenmediyse nedenini ekranda gösterir. */
+    window.addEventListener("load", function () {
+      var miss = [];
+      if (typeof AppStorage === "undefined") miss.push("js/storage.js");
+      if (typeof AppCalculations === "undefined") miss.push("js/calculations.js");
+      if (typeof switchTab === "undefined") miss.push("js/app.js");
+      var css = document.querySelector('link[href^="css/styles.css"]');
+      if (css && !css.sheet) miss.push("css/styles.css");
+      if (!miss.length) return;
+      var d = document.createElement("div");
+      d.style.cssText = "position:fixed;z-index:99999;left:12px;right:12px;top:12px;padding:14px 16px;border-radius:14px;background:#7f1d1d;color:#fff;font:600 14px/1.5 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4)";
+      d.textContent = "Uygulama dosyaları eksik yüklenmiş: " + miss.join(", ") + ". GitHub'a css, js ve icons klasörlerini içindeki dosyalarla birlikte yükle, sonra sayfayı yenile.";
+      document.body.appendChild(d);
+    });
+  </script>
 </body>
 </html>
