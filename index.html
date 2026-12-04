@@ -1190,6 +1190,37 @@
     .card.hero::after { animation: drift 12s ease-in-out infinite alternate-reverse; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
     .food-item, .mrow { animation: fadeUp 0.4s ease both; }
+
+    /* ===== v24: karşılama, günlük özet, düğme hissi ===== */
+    button { position: relative; overflow: hidden; transition: transform 0.24s cubic-bezier(.34,1.56,.64,1), background-color 0.2s ease, box-shadow 0.2s ease; }
+    button:active { transform: scale(0.93); }
+    .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.5); transform: scale(0); animation: ripple 0.6s ease-out forwards; pointer-events: none; }
+    .card.hero button.ok .ripple, .welcome-card > button .ripple, .intro-foot button .ripple, .tab-nav .ripple { background: color-mix(in srgb, var(--h2) 32%, transparent); }
+    @keyframes ripple { to { transform: scale(1); opacity: 0; } }
+    .wl-overlay { position: fixed; inset: 0; z-index: 170; background: var(--bg); display: flex; overflow-y: auto; }
+    .welcome-card { flex: 1; margin: 0; border-radius: 0 !important; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      padding: calc(30px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom)); min-height: 100%; animation: introIn 0.6s cubic-bezier(.2,.8,.2,1) both; }
+    .wl-top small { display: block; opacity: 0.88; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.74rem; }
+    .wl-top b { display: block; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.04em; margin-top: 4px; color: #fff; }
+    .wl-mid { text-align: center; margin: auto 0; padding: 16px 2px; }
+    .wl-glyph { font-size: 4.2rem; line-height: 0.7; opacity: 0.4; font-family: Georgia, serif; }
+    .wl-quote { font-size: 1.7rem; font-weight: 800; line-height: 1.38; letter-spacing: -0.02em; }
+    .wl-quote .w { display: inline-block; opacity: 0; animation: wIn 0.6s cubic-bezier(.2,.8,.2,1) forwards; }
+    .wl-by { margin-top: 26px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; opacity: 0; animation: fadeIn 0.9s ease 2s forwards; }
+    .welcome-card > button { width: 100%; padding: 16px; font-size: 1rem; animation: pulseBtn 2.6s ease-in-out infinite; }
+    .brief-card { justify-content: flex-start; }
+    .brief-card > button { margin-top: auto; }
+    .bt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .bt { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.22); border-radius: 18px; padding: 14px; animation: wIn 0.5s ease both; }
+    .bt span, .bt small { font-size: 0.74rem; font-weight: 600; opacity: 0.9; }
+    .bt b { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; margin: 4px 0 8px; color: #fff; }
+    .bt .sbt { margin-bottom: 6px; } .bt .sbt i { transition: width 1s cubic-bezier(.2,.8,.2,1); }
+    .plan { display: grid; gap: 8px; }
+    .plan div { position: relative; background: rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px 12px 36px; font-size: 0.9rem; line-height: 1.45; animation: wIn 0.5s ease both; }
+    .plan div::before { content: ""; position: absolute; left: 14px; top: 17px; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
+    @keyframes wIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 0.9; } }
+    @keyframes pulseBtn { 50% { box-shadow: 0 0 0 9px rgba(255,255,255,0.2); } }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
 </head>
@@ -1920,6 +1951,7 @@
 
     function switchTab(tabName) {
       if (tabName === "workout") tabName = "activity";
+      window.scrollTo(0, 0);
       state.activeTab = tabName;
       document.documentElement.dataset.tab = tabName;
       const tabs = [
@@ -3561,6 +3593,61 @@
       renderWorkout();
     }
 
+    const QUOTES = ["Bugün attığın küçük bir adım, yarının büyük farkıdır.", "Mükemmel olmak zorunda değilsin; sadece vazgeçmemelisin.", "Bedenin ona nasıl davrandığını hatırlar. Bugün ona iyi davran.", "Her bardak su, hedefine yaklaştıran bir yudumdur.", "Disiplin, motivasyonun bittiği yerde başlar.", "Bugün dünden bir adım daha iyi olmak yeter.", "Sağlık bir varış noktası değil, her gün sürdürdüğün bir alışkanlıktır.", "Yavaş ilerlemek, hiç ilerlememekten çok daha iyidir.", "Tabağındaki seçimler, yarınki enerjini belirler.", "Başlamak için doğru zamanı bekleme; başladığın an doğru zaman olur.", "Kendine verdiğin sözleri tutmak, en güçlü özgüven kaynağıdır.", "Küçük alışkanlıklar, zamanla büyük dönüşümlere sebep olur.", "Dinlenmek de antrenmanın bir parçasıdır.", "Bugün yaptığın hareket, yarın sana teşekkür edecek.", "Kendini başkalarıyla değil, dünkü haline göre kıyasla.", "Güçlü bir beden, sakin bir zihinle başlar.", "Zor günler de seni güçlendirir; sadece devam et.", "Bir öğün aksadı diye gün bitmez; sıradaki seçim yine senin.", "Bir bardak su iç, derin bir nefes al, yeniden başla.", "Hedefin büyükse, adımların düzenli olsun.", "Her sabah yeni bir sayfa; bugün onu sen yazıyorsun.", "Bedenine yatırım yapmak, hayatın en kârlı yatırımıdır.", "Bugün yorulduysan, doğru yolda olduğunun işaretidir.", "Düzenli uyku, en ucuz ve en etkili desteğindir.", "Alışkanlıklar büyük kararlarla değil, tekrarlarla oluşur.", "Kendine nazik ol; ilerleme çoğu zaman sessizce olur.", "Bugünün hedefi: dünden biraz daha dengeli olmak.", "Bir yürüyüş, kafandaki birçok düğümü çözer.", "İstikrar, yoğunluktan daha çok kazandırır."];
+    function dayPart() {
+      const h = new Date().getHours();
+      return h >= 5 && h < 11 ? ["Günaydın", ["#fb923c", "#e11d48", "#701a75"]] : h >= 11 && h < 17 ? ["İyi günler", ["#38bdf8", "#2563eb", "#1e3a8a"]] : h >= 17 && h < 21 ? ["İyi akşamlar", ["#f9a8d4", "#8b5cf6", "#312e81"]] : ["İyi geceler", ["#818cf8", "#4338ca", "#0f172a"]];
+    }
+    function welcomeOpen() {
+      if (document.getElementById("wzOverlay") || document.getElementById("introOverlay") || document.getElementById("wlOverlay")) return;
+      render();
+      const [greet, c] = dayPart(), qi = Math.floor(new Date(todayStr(0) + "T12:00:00") / 86400000) % QUOTES.length;
+      const words = QUOTES[qi].split(" ").map((w, i) => `<span class="w" style="animation-delay:${0.5 + i * 0.09}s">${w}</span>`).join(" ");
+      const o = document.createElement("div"); o.id = "wlOverlay"; o.className = "wl-overlay";
+      o.innerHTML = `<div class="card hero welcome-card" style="--h1:${c[0]};--h2:${c[1]};--h3:${c[2]}">
+        <div class="wl-top"><small>${new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })}</small><b>${greet}</b></div>
+        <div class="wl-mid"><div class="wl-glyph">“</div><div class="wl-quote">${words}</div><div class="wl-by">created by. 2B-J4</div></div>
+        <button class="ok" onclick="briefOpen()">Devam</button></div>`;
+      document.body.appendChild(o);
+    }
+    function briefOpen() {
+      const o = document.getElementById("wlOverlay"); if (!o) return;
+      const [greet, c] = dayPart(), y = todayStr(-1), d = ensureDay(y), n = ensureNutriDay(y), a = ensureActDay(y), g = state.nutritionGoals;
+      const diet = (state.profile && state.profile.diet) || "all", had = d.ml > 0 || n.kcal > 0 || a.minutes > 0, sl = state.sleep[todayStr(0)];
+      const pct = (v, goal) => Math.min(100, Math.round(v / Math.max(1, goal) * 100));
+      const tiles = [["Su", d.ml + " ml", pct(d.ml, state.goal)], ["Kalori", Math.round(n.kcal) + " kcal", pct(n.kcal, g.kcal)], ["Protein", Math.round(n.protein) + " g", pct(n.protein, g.protein)], ["Aktivite", a.minutes + " dk", pct(a.minutes, state.activityGoalMin || 60)]];
+      const plan = [`Bugünkü hedefin: ${state.goal} ml su, ${g.kcal} kcal ve ${g.protein} g protein.`];
+      if (had) {
+        if (d.ml < state.goal * 0.7) plan.push("Dün su hedefinin altında kaldın. Güne iki bardak suyla başla.");
+        if (n.meals.length && n.protein < g.protein * 0.8) plan.push(diet === "vegan" ? "Dün protein düşüktü. Bugün mercimek, nohut ya da yulaf ekle." : "Dün protein düşüktü. İlk öğününe yumurta, yoğurt ya da mercimek ekle.");
+        if (a.minutes === 0) plan.push("Dün hareket kaydın yoktu. Bugün 20 dakikalık bir yürüyüş planla.");
+        if (plan.length === 1) plan.push("Dün hedeflerine yakındın. Aynı tempoyu koru.");
+      } else plan.push("Dün için kayıt yok. Bugün yeni bir başlangıç; ilk adımı bir bardak suyla at.");
+      document.querySelectorAll("#coachList .coach-tip").forEach((e) => { if (plan.length < 5 && !/yolunda görünüyor/.test(e.textContent)) plan.push(e.textContent); });
+      o.innerHTML = `<div class="card hero welcome-card brief-card" style="--h1:${c[0]};--h2:${c[1]};--h3:${c[2]}">
+        <div class="wl-top"><small>${greet}</small><b>Dünün özeti</b></div>
+        <div class="bt-grid">${tiles.map((t, i) => `<div class="bt" style="animation-delay:${i * 0.08}s"><span>${t[0]}</span><b>${t[1]}</b><div class="sbt"><i data-w="${t[2]}" style="width:0"></i></div><small>%${t[2]} hedef</small></div>`).join("")}</div>
+        <p class="sub">${had ? `Dün skorun ${healthScore(y).score}/100` : "Dün için kayıt bulunamadı"}${sl ? ` • Dün gece ${sl.h} saat uyudun` : ""}</p>
+        <div class="wl-top" style="margin-top:6px"><b style="font-size:1.4rem">Bugün için</b></div>
+        <div class="plan" id="planList"></div>
+        <button class="ok" onclick="welcomeClose()">Uygulamaya geç</button></div>`;
+      const pl = document.getElementById("planList");
+      plan.forEach((t, i) => { const e = document.createElement("div"); e.textContent = t; e.style.animationDelay = 0.35 + i * 0.1 + "s"; pl.appendChild(e); });
+      setTimeout(() => o.querySelectorAll("[data-w]").forEach((i) => { i.style.width = i.dataset.w + "%"; }), 300);
+      o.scrollTop = 0;
+    }
+    function welcomeClose() { const o = document.getElementById("wlOverlay"); if (o) o.remove(); switchTab("water"); window.scrollTo(0, 0); }
+    function initFeel() {
+      document.addEventListener("pointerdown", (e) => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.6, sp = document.createElement("span");
+        sp.className = "ripple";
+        sp.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+        b.appendChild(sp); setTimeout(() => sp.remove(), 650);
+      }, true);
+      let hid = 0;
+      document.addEventListener("visibilitychange", () => { if (document.hidden) hid = Date.now(); else if (hid && Date.now() - hid > 30 * 60 * 1000) welcomeOpen(); });
+    }
     const INTRO = [
       { h: ["#fda4af", "#e11d48", "#881337"], kind: "score", t: "Hoş geldin", d: "Su, yemek, hareket ve uyku tek yerde. Günlük sağlık skoruyla nasıl gittiğini bir bakışta gör.", num: 82, unit: "/ 100" },
       { h: ["#38bdf8", "#2563eb", "#1e3a8a"], kind: "waterRing", t: "Suyunu takip et", d: "Damla dolarken hedefine yaklaşırsın. Son içimden bu yana geçen süreyi de takip eder.", num: 1750, unit: "/ 2500 ml", p: 70 },
@@ -3625,8 +3712,8 @@
         state.weightLogs.length > 0 || !!(state.profile && state.profile.weight);
     }
     function wzInit() {
-      if (state.onboarded) return;
-      if (hasMeaningfulData()) { state.onboarded = true; saveData(); return; }
+      if (state.onboarded) { welcomeOpen(); return; }
+      if (hasMeaningfulData()) { state.onboarded = true; saveData(); welcomeOpen(); return; }
       if (!state.introSeen) introOpen(); else wzOpen();
     }
     function wzOpen() { WZ.step = 1; wzRender(); }
@@ -4048,8 +4135,8 @@ Boza|80|1|18|0.2|200|1 bardak
       else { f.start = Date.now(); f.hours = +document.getElementById("fastHours").value; }
       saveData(); renderHealth();
     }
-    function healthScore() {
-      const k = todayStr(0), d = ensureDay(k), n = ensureNutriDay(k), g = state.nutritionGoals, a = ensureActDay(k), sl = state.sleep[k], parts = [];
+    function healthScore(k0) {
+      const k = k0 || todayStr(0), d = ensureDay(k), n = ensureNutriDay(k), g = state.nutritionGoals, a = ensureActDay(k), sl = state.sleep[k], parts = [];
       parts.push(["Su", 25, Math.min(100, d.ml / Math.max(1, state.goal) * 100)]);
       const r = n.kcal / Math.max(1, g.kcal), ks = r <= 1.1 ? r * 100 : Math.max(0, 100 - (r - 1.1) * 250);
       parts.push(["Beslenme", 30, n.meals.length ? 0.5 * Math.min(100, ks) + 0.5 * Math.min(100, n.protein / Math.max(1, g.protein) * 100) : 0]);
@@ -4197,6 +4284,7 @@ Boza|80|1|18|0.2|200|1 bardak
     }
     switchTab(["water", "nutrition", "activity", "health", "goals"].includes(state.activeTab) ? state.activeTab : (state.activeTab === "workout" ? "activity" : "water"));
     buildShapes();
+    initFeel();
     setupUI();
     foodInit();
     render();
