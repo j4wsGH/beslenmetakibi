@@ -1212,5 +1212,6 @@
     .ed-card input:not([type="checkbox"]) { width: 100%; min-width: 0; box-sizing: border-box; }
     .ed-card > label:not(.ed-rest) { display: block; margin-top: 10px; margin-bottom: 4px; }
     .ed-ex { grid-template-columns: minmax(0, 1fr) 76px auto; }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    /* V27.1: Kullanıcı animasyonları istediği için sistemin reduced-motion tercihi
+       tüm animasyonları global olarak kapatmasın. Animasyonlar uygulama içinde korunur. */
   
