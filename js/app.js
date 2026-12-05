@@ -1925,15 +1925,14 @@
       const diet = (state.profile && state.profile.diet) || "all", had = d.ml > 0 || n.kcal > 0 || a.minutes > 0, sl = state.sleep[todayStr(0)];
       const pct = (v, goal) => Math.min(100, Math.round(v / Math.max(1, goal) * 100));
       const tiles = [["Su", d.ml + " ml", pct(d.ml, state.goal)], ["Kalori", Math.round(n.kcal) + " kcal", pct(n.kcal, g.kcal)], ["Protein", Math.round(n.protein) + " g", pct(n.protein, g.protein)], ["Aktivite", a.minutes + " dk", pct(a.minutes, state.activityGoalMin || 60)]];
-      const plan = [`Bugünkü hedefin: ${state.goal} ml su, ${g.kcal} kcal ve ${g.protein} g protein.`];
-      workoutPlanLine(plan);
-      if (had) {
-        if (d.ml < state.goal * 0.7) plan.push("Dün su hedefinin altında kaldın. Güne iki bardak suyla başla.");
-        if (n.meals.length && n.protein < g.protein * 0.8) plan.push(diet === "vegan" ? "Dün protein düşüktü. Bugün mercimek, nohut ya da yulaf ekle." : "Dün protein düşüktü. İlk öğününe yumurta, yoğurt ya da mercimek ekle.");
-        if (a.minutes === 0) plan.push("Dün hareket kaydın yoktu. Bugün 20 dakikalık bir yürüyüş planla.");
-        if (plan.length === 1) plan.push("Dün hedeflerine yakındın. Aynı tempoyu koru.");
-      } else plan.push("Dün için kayıt yok. Bugün yeni bir başlangıç; ilk adımı bir bardak suyla at.");
-      document.querySelectorAll("#coachList .coach-tip").forEach((e) => { if (plan.length < 5 && !/yolunda görünüyor/.test(e.textContent)) plan.push(e.textContent); });
+      const cands = [
+        [pct(d.ml, state.goal), "Dün su hedefinin altında kaldın. Güne iki bardak suyla başla."],
+        n.meals.length ? [pct(n.protein, g.protein), diet === "vegan" ? "Dün protein düşüktü. Bugün mercimek, nohut ya da yulaf ekle." : "Dün protein düşüktü. İlk öğününe yumurta, yoğurt ya da mercimek ekle."] : [0, "Dün öğün kaydın yoktu. Bugün yediklerini Beslenme sekmesinden kaydet."],
+        [pct(a.minutes, state.activityGoalMin || 60), a.minutes === 0 ? "Dün hareket kaydın yoktu. Bugün 20 dakikalık bir yürüyüş planla." : "Dün hareketin hedefinin altında kaldı. Bugün 20 dakikalık tempolu bir yürüyüş ekle."]
+      ].filter((x) => x[0] < 75).sort((x, y) => x[0] - y[0]);
+      const ses = state.programId !== "none" ? todaySession() : null;
+      /* Bugün için tek öneri: dünün en zayıf alanı; hepsi iyiyse bugünkü antrenman. */
+      const plan = [!had ? "Dün için kayıt yok. Bugün yeni bir başlangıç; ilk adımı bir bardak suyla at." : cands.length ? cands[0][1] : ses && ses.exercises.length ? "Dün hedeflerine yakındın. Bugünkü antrenmanın: " + ses.title.split(/\s[—–•-]\s/).pop() + "." : "Dün hedeflerine yakındın. Aynı tempoyu koru."];
       o.innerHTML = `<div class="card hero welcome-card brief-card" style="--h1:${c[0]};--h2:${c[1]};--h3:${c[2]}">
         <div class="wl-top"><small>${greet}</small><b>Dünün özeti</b></div>
         <div class="bt-grid">${tiles.map((t, i) => `<div class="bt" style="animation-delay:${i * 0.08}s"><span>${t[0]}</span><b>${t[1]}</b><div class="sbt"><i data-w="${t[2]}" style="width:0"></i></div><small>%${t[2]} hedef</small></div>`).join("")}</div>
